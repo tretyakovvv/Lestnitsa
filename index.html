@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лестница Премиум — изготовление лестниц на заказ</title>
+    <meta
+      name="description"
+      content="Производство лестниц на заказ: широкий выбор конструкций, прочные материалы, эстетичный дизайн и безопасные решения для дома и бизнеса."
+    />
+    <style>
+      :root {
+        --bg: #f5efe6;
+        --surface: rgba(252, 247, 240, 0.9);
+        --surface-strong: rgba(255, 250, 244, 0.96);
+        --text: #1f1711;
+        --muted: #5e5045;
+        --accent: #bb6c2f;
+        --accent-dark: #8c4616;
+        --line: rgba(63, 42, 27, 0.16);
+        --shadow: 0 24px 80px rgba(22, 14, 9, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top, rgba(255, 224, 186, 0.7), transparent 34%),
+          linear-gradient(180deg, #efe4d6 0%, var(--bg) 48%, #f7f2eb 100%);
+      }
+
+      .page-shell {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      .video-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .video-wrap::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(255, 214, 167, 0.18), transparent 28%),
+          rgba(10, 8, 6, 0.18);
+        opacity: 0;
+        transition: opacity 0.85s ease;
+        z-index: 1;
+      }
+
+      .video-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(120deg, rgba(14, 9, 7, 0.72), rgba(26, 16, 11, 0.34) 45%, rgba(14, 9, 7, 0.78)),
+          linear-gradient(180deg, rgba(10, 8, 6, 0.1), rgba(10, 8, 6, 0.56));
+        z-index: 2;
+      }
+
+      .video-wrap .video-glow {
+        position: absolute;
+        inset: -10%;
+        background:
+          radial-gradient(circle at 15% 18%, rgba(255, 219, 180, 0.16), transparent 18%),
+          radial-gradient(circle at 80% 30%, rgba(255, 181, 109, 0.12), transparent 22%);
+        mix-blend-mode: screen;
+        opacity: 0.85;
+        z-index: 2;
+        animation: glowDrift 12s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+
+      .video-wrap video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.04);
+        filter: saturate(0.95) contrast(1.04);
+        animation: heroVideoMotion 16s ease-in-out infinite alternate;
+        transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease;
+      }
+
+      .video-wrap.is-fading::before {
+        opacity: 1;
+      }
+
+      .video-wrap.is-fading video {
+        opacity: 0.38;
+        transform: scale(1.08);
+        filter: saturate(0.8) blur(1px);
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .topbar,
+      .section,
+      .hero {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 24px 0;
+        color: #fff8f1;
+      }
+
+      .brand {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .brand span {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 400;
+        letter-spacing: 0.05em;
+        opacity: 0.82;
+        text-transform: none;
+      }
+
+      .topbar a {
+        color: inherit;
+        text-decoration: none;
+        border: 1px solid rgba(255, 248, 241, 0.35);
+        border-radius: 999px;
+        padding: 10px 18px;
+        backdrop-filter: blur(12px);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(320px, 430px);
+        gap: 28px;
+        padding: 36px 0 80px;
+        align-items: end;
+      }
+
+      .hero-copy {
+        color: #fffaf3;
+        padding: 36px 0;
+        animation: riseIn 1s ease 0.15s both;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 244, 231, 0.14);
+        border: 1px solid rgba(255, 244, 231, 0.28);
+        backdrop-filter: blur(16px);
+        font-size: 0.92rem;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.7rem, 6vw, 5.5rem);
+        line-height: 0.95;
+        margin-top: 18px;
+        max-width: 9ch;
+      }
+
+      .hero-copy p {
+        max-width: 590px;
+        margin-top: 22px;
+        font-size: 1.08rem;
+        line-height: 1.7;
+        color: rgba(255, 248, 241, 0.88);
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+        max-width: 720px;
+      }
+
+      .hero-stats div,
+      .feature,
+      .process-card,
+      .contact-note {
+        border: 1px solid rgba(255, 248, 241, 0.16);
+        background: rgba(255, 248, 241, 0.1);
+        backdrop-filter: blur(14px);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-stats div {
+        padding: 18px;
+        animation: riseIn 0.9s ease both;
+      }
+
+      .hero-stats div:nth-child(2) {
+        animation-delay: 0.12s;
+      }
+
+      .hero-stats div:nth-child(3) {
+        animation-delay: 0.24s;
+      }
+
+      .hero-stats strong {
+        display: block;
+        font-size: 1.7rem;
+        margin-bottom: 6px;
+      }
+
+      .hero-stats span {
+        color: rgba(255, 248, 241, 0.74);
+        font-size: 0.95rem;
+      }
+
+      .form-card {
+        background: var(--surface-strong);
+        border: 1px solid rgba(92, 61, 37, 0.12);
+        border-radius: 30px;
+        padding: 28px;
+        box-shadow: var(--shadow);
+        animation: riseIn 1s ease 0.3s both;
+      }
+
+      .form-card h2 {
+        font-size: 1.8rem;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .form-card > p {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      form {
+        display: grid;
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      label {
+        display: grid;
+        gap: 7px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #38281c;
+      }
+
+      input,
+      textarea,
+      button {
+        font: inherit;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid rgba(92, 61, 37, 0.16);
+        border-radius: 16px;
+        padding: 14px 16px;
+        background: #fffaf5;
+        color: var(--text);
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: 2px solid rgba(187, 108, 47, 0.24);
+        border-color: var(--accent);
+      }
+
+      textarea {
+        min-height: 108px;
+        resize: vertical;
+      }
+
+      button {
+        border: 0;
+        border-radius: 16px;
+        padding: 15px 18px;
+        background: linear-gradient(135deg, var(--accent), #d28749);
+        color: #fffaf5;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 14px 34px rgba(187, 108, 47, 0.28);
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 18px 42px rgba(187, 108, 47, 0.34);
+      }
+
+      .form-status {
+        min-height: 22px;
+        font-size: 0.94rem;
+        color: var(--muted);
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: end;
+        margin-bottom: 30px;
+      }
+
+      .section-header h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        max-width: 10ch;
+      }
+
+      .section-header p {
+        max-width: 520px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .feature {
+        padding: 28px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      }
+
+      .feature:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 28px 60px rgba(22, 14, 9, 0.14);
+        border-color: rgba(187, 108, 47, 0.28);
+      }
+
+      .feature-number {
+        display: inline-flex;
+        width: 42px;
+        height: 42px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(187, 108, 47, 0.12);
+        color: var(--accent-dark);
+        font-weight: 700;
+      }
+
+      .feature h3 {
+        margin-top: 18px;
+        font-size: 1.35rem;
+      }
+
+      .feature p {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .process {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .process-card {
+        padding: 26px;
+        background: linear-gradient(180deg, rgba(255, 250, 244, 0.92), rgba(246, 238, 228, 0.88));
+        border: 1px solid var(--line);
+        transition: transform 0.28s ease, box-shadow 0.28s ease;
+      }
+
+      .process-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 24px 48px rgba(22, 14, 9, 0.12);
+      }
+
+      .process-card strong {
+        color: var(--accent-dark);
+      }
+
+      .process-card h3 {
+        margin-top: 12px;
+        font-size: 1.2rem;
+      }
+
+      .process-card p {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .contact-band {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      .contact-note {
+        position: relative;
+        overflow: hidden;
+        padding: 32px;
+        background: linear-gradient(135deg, #2c1c14, #59331b);
+        color: #fff4eb;
+        border: 1px solid rgba(255, 244, 231, 0.18);
+      }
+
+      .contact-note::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(135deg, rgba(25, 17, 12, 0.6), rgba(70, 38, 18, 0.32)),
+          url("./stairs-interior-photo.png") 62% center / cover no-repeat;
+        transform: scale(1.02);
+      }
+
+      .contact-note > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .contact-note::after {
+        content: "";
+        position: absolute;
+        inset: auto -10% -35% 28%;
+        height: 180px;
+        background: radial-gradient(circle, rgba(255, 224, 189, 0.24), transparent 65%);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .contact-note h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        max-width: 10ch;
+      }
+
+      .contact-note p {
+        margin-top: 16px;
+        line-height: 1.7;
+        color: rgba(255, 244, 231, 0.82);
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .contact-list span {
+        display: block;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: rgba(255, 244, 231, 0.09);
+        border: 1px solid rgba(255, 244, 231, 0.12);
+      }
+
+      footer {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 0 0 36px;
+        color: #6a5c50;
+        font-size: 0.92rem;
+      }
+
+      @keyframes heroVideoMotion {
+        from {
+          transform: scale(1.04) translate3d(0, 0, 0);
+        }
+        to {
+          transform: scale(1.1) translate3d(0, -1.5%, 0);
+        }
+      }
+
+      @keyframes glowDrift {
+        from {
+          transform: translate3d(-2%, -1%, 0) scale(1);
+        }
+        to {
+          transform: translate3d(2%, 2%, 0) scale(1.06);
+        }
+      }
+
+      @keyframes riseIn {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 24px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .video-wrap .video-glow,
+        .video-wrap video,
+        .hero-copy,
+        .hero-stats div,
+        .form-card {
+          animation: none;
+        }
+
+        .feature,
+        .process-card,
+        button,
+        .video-wrap::before,
+        .video-wrap video {
+          transition: none;
+        }
+      }
+
+      @media (max-width: 960px) {
+        .hero,
+        .contact-band,
+        .section-header,
+        .process,
+        .features {
+          grid-template-columns: 1fr;
+        }
+
+        .section-header {
+          align-items: start;
+        }
+
+        .hero {
+          padding-bottom: 56px;
+        }
+
+        .hero-stats {
+          grid-template-columns: 1fr;
+          max-width: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .hero,
+        .section,
+        .topbar,
+        footer {
+          width: min(100% - 24px, 1180px);
+        }
+
+        .form-card,
+        .feature,
+        .process-card,
+        .contact-note {
+          padding: 22px;
+          border-radius: 24px;
+        }
+
+        h1 {
+          max-width: 12ch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="video-wrap" aria-hidden="true">
+        <video autoplay muted playsinline preload="auto">
+          <source src="./lestanim.mp4" type="video/mp4" />
+        </video>
+        <div class="video-glow"></div>
+      </div>
+
+      <div class="content">
+        <header class="topbar">
+          <div class="brand">
+            Лестница Премиум
+            <span>Изготовление лестниц для дома, офиса и коммерческих пространств</span>
+          </div>
+          <a href="#request">Оставить заявку</a>
+        </header>
+
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">Производим лестницы, которые работают на комфорт и стиль интерьера</div>
+            <h1>Надежные лестницы с характером пространства</h1>
+            <p>
+              Разрабатываем и производим лестницы под размеры объекта: от лаконичных современных моделей
+              до статусных решений из дерева, металла и стекла. Берем на себя весь цикл — замер, проект,
+              изготовление, монтаж и контроль безопасности.
+            </p>
+            <div class="hero-stats">
+              <div>
+                <strong>40+</strong>
+                <span>вариантов конструкций и отделки</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>контроль прочности и точной подгонки</span>
+              </div>
+              <div>
+                <strong>1 окно</strong>
+                <span>для общения от заявки до установки</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="form-card" id="request">
+            <h2>Рассчитаем вашу лестницу</h2>
+            <p>Оставьте контакты, и мы свяжемся с вами, уточним размеры, стиль и предложим подходящие варианты.</p>
+            <form id="lead-form">
+              <label>
+                Имя
+                <input type="text" name="name" placeholder="Как к вам обращаться" required />
+              </label>
+              <label>
+                Телефон
+                <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" placeholder="name@example.com" />
+              </label>
+              <label>
+                Комментарий
+                <textarea name="comment" placeholder="Например: нужна лестница на второй этаж в современном стиле"></textarea>
+              </label>
+              <button type="submit">Отправить заявку</button>
+              <div class="form-status" id="form-status" aria-live="polite"></div>
+            </form>
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <main>
+      <section class="section">
+        <div class="section-header">
+          <h2>Почему выбирают наши лестницы</h2>
+          <p>
+            Мы соединяем инженерную надежность и визуальную выразительность, чтобы лестница была не просто
+            функциональной конструкцией, а полноценной частью архитектуры пространства.
+          </p>
+        </div>
+
+        <div class="features">
+          <article class="feature">
+            <div class="feature-number">01</div>
+            <h3>Широкий выбор решений</h3>
+            <p>
+              Изготавливаем маршевые, винтовые, консольные, металлические и комбинированные лестницы.
+              Подбираем форму, отделку и ограждения под геометрию помещения и стиль интерьера.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-number">02</div>
+            <h3>Прочные материалы</h3>
+            <p>
+              Используем массив дерева, сталь, закаленное стекло и износостойкие покрытия. Каждая конструкция
+              рассчитана на долгий срок службы, стабильность и уверенную эксплуатацию каждый день.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-number">03</div>
+            <h3>Эстетичный дизайн</h3>
+            <p>
+              Прорабатываем пропорции, фактуры и свет, чтобы лестница выглядела цельно и дорого. В результате
+              она органично дополняет интерьер и становится его выразительным акцентом.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-number">04</div>
+            <h3>Безопасность в деталях</h3>
+            <p>
+              Соблюдаем эргономику шага, рассчитываем нагрузку, добавляем надежные перила и антискользящие
+              решения. Это важно и для семей с детьми, и для коммерческих объектов с высокой проходимостью.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Как мы работаем</h2>
+          <p>
+            Строим понятный процесс без лишней сложности: фиксируем задачу, согласуем внешний вид и доводим
+            проект до аккуратного монтажа на объекте.
+          </p>
+        </div>
+
+        <div class="process">
+          <article class="process-card">
+            <strong>Шаг 1</strong>
+            <h3>Консультация и замер</h3>
+            <p>Уточняем размеры, этажность, стиль помещения и предполагаемую нагрузку, чтобы предложить точную конфигурацию.</p>
+          </article>
+          <article class="process-card">
+            <strong>Шаг 2</strong>
+            <h3>Проект и подбор материалов</h3>
+            <p>Готовим решение с учетом эстетики, бюджета и срока производства, показываем варианты отделки и ограждений.</p>
+          </article>
+          <article class="process-card">
+            <strong>Шаг 3</strong>
+            <h3>Изготовление и установка</h3>
+            <p>Производим конструкцию, контролируем качество на каждом этапе и выполняем чистый монтаж на объекте.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="contact-band">
+          <div class="contact-note">
+            <h2>Лестница должна быть удобной сегодня и красивой через годы</h2>
+            <p>
+              Если вы планируете лестницу для частного дома, двухсветного пространства или коммерческого объекта,
+              мы подготовим решение, которое выдержит нагрузку, подчеркнет интерьер и будет безопасным в ежедневном использовании.
+            </p>
+            <div class="contact-list">
+              <span>Индивидуальные проекты под размеры помещения</span>
+              <span>Подбор материалов и отделки под ваш интерьер</span>
+              <span>Сопровождение от идеи до монтажа</span>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h2>Связаться с нами</h2>
+            <p>Оставьте заявку выше или напишите, какой формат лестницы вас интересует. Мы подготовим следующий шаг без лишней бюрократии.</p>
+            <form id="mini-form">
+              <label>
+                Телефон или email
+                <input type="text" name="contact" placeholder="Удобный способ связи" required />
+              </label>
+              <label>
+                Что нужно
+                <textarea name="task" placeholder="Например: лестница на металлокаркасе с деревянными ступенями"></textarea>
+              </label>
+              <button type="submit">Запросить консультацию</button>
+              <div class="form-status" id="mini-form-status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Лестница Премиум • Производство лестниц на заказ • Проект, изготовление, монтаж</footer>
+
+    <script>
+      const heroVideo = document.querySelector(".video-wrap video");
+      const videoWrap = document.querySelector(".video-wrap");
+
+      if (heroVideo && videoWrap) {
+        let restartTimer = null;
+
+        const syncVideoFade = function () {
+          if (!heroVideo.duration || Number.isNaN(heroVideo.duration)) {
+            return;
+          }
+
+          const fadeWindow = Math.min(1.8, Math.max(0.8, heroVideo.duration * 0.18));
+          const timeLeft = heroVideo.duration - heroVideo.currentTime;
+
+          videoWrap.classList.toggle("is-fading", timeLeft <= fadeWindow);
+        };
+
+        const restartVideoSmoothly = function () {
+          videoWrap.classList.add("is-fading");
+          clearTimeout(restartTimer);
+
+          restartTimer = window.setTimeout(function () {
+            heroVideo.currentTime = 0.05;
+            heroVideo.play().catch(function () {});
+
+            window.setTimeout(function () {
+              videoWrap.classList.remove("is-fading");
+            }, 260);
+          }, 260);
+        };
+
+        heroVideo.addEventListener("timeupdate", syncVideoFade);
+        heroVideo.addEventListener("seeking", function () {
+          videoWrap.classList.remove("is-fading");
+        });
+        heroVideo.addEventListener("seeked", syncVideoFade);
+        heroVideo.addEventListener("play", function () {
+          videoWrap.classList.remove("is-fading");
+        });
+        heroVideo.addEventListener("ended", restartVideoSmoothly);
+      }
+
+      function saveLead(formId, formData) {
+        const storageKey = "lestnitsa-leads";
+        const storedLeads = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        const payload = {
+          source: formId,
+          submittedAt: new Date().toISOString(),
+          fields: Object.fromEntries(formData.entries())
+        };
+
+        storedLeads.push(payload);
+        localStorage.setItem(storageKey, JSON.stringify(storedLeads));
+      }
+
+      function wireForm(formId, statusId, successText) {
+        const form = document.getElementById(formId);
+        const status = document.getElementById(statusId);
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          if (!form.reportValidity()) {
+            status.textContent = "Проверьте, пожалуйста, заполнение обязательных полей.";
+            return;
+          }
+
+          const formData = new FormData(form);
+          const hasContact = Array.from(formData.values()).some(function (value) {
+            return String(value).trim().length > 0;
+          });
+
+          if (!hasContact) {
+            status.textContent = "Добавьте контактные данные, чтобы мы могли с вами связаться.";
+            return;
+          }
+
+          saveLead(formId, formData);
+          status.textContent = successText;
+          form.reset();
+        });
+      }
+
+      wireForm("lead-form", "form-status", "Спасибо, заявка принята. Мы свяжемся с вами в ближайшее время.");
+      wireForm("mini-form", "mini-form-status", "Спасибо, запрос отправлен. Подберем удобный формат консультации.");
+    </script>
+  </body>
+</html>
